@@ -12,6 +12,7 @@
   --accent-color: #e7e9fc;
   --light-color: #f4f4fd;
   --white-background-color: #ffffff;
+  --modal-overlay: #2E2F42;
   --logo-font-family: "Raleway",
     sans-serif;
   --primary-font-family: "Roboto",
@@ -595,11 +596,12 @@ footer {
 }
 
 .modal-close-button {
+  position: absolute;
+  top: 24px;
+  right: 24px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-left: auto;
-
 
   border-radius: 50%;
   background-color: var(--accent-color);
@@ -611,6 +613,79 @@ footer {
   transition: 
       color 250ms var(--timing-function), 
       background-color 250ms var(--timing-function);
+}
+
+.modal-title {
+  color: var(--dark-color);
+  margin: 48px 0 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.modal-label {
+  margin-bottom: 4px;
+
+  font-size: 12px;
+  line-height: 1.16;
+  font-weight: 400;
+  color: var(--subtle-text);
+}
+
+.primary-input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid rgba(46, 47, 66, 0.4);
+  border-radius: 4px;
+  outline: none;
+
+  transition: 
+      color 250ms var(--timing-function),
+      border-color 250ms var(--timing-function);
+}
+
+.modal-input {
+  padding-left: 38px;
+}
+
+.modal-textarea {
+  width: 100%;
+  height: 120px;
+  padding: 8px 16px;
+  resize: none;
+
+}
+
+/* TEXTAREA */
+.modal-textarea::placeholder {
+  color: rgba(117, 117, 117, 0.5);
+  font-size: 12px;
+  line-height: 1.16;
+}
+
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 8px;
+
+  color: var(--dark-color);
+}
+
+.form-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+
+  transform: translateY(-50%);
+  fill: currentColor;
+}
+
+.input-wrapper:focus-within {
+  color: var(--primary-brand-color);
+}
+
+.input-wrapper:focus-within .modal-input, 
+.modal-textarea:focus {
+  border-color: var(--primary-brand-color);
 }
 
 /* MODAL ICON */
