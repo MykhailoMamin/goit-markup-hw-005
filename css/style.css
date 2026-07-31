@@ -72,6 +72,10 @@ address {
   font-style: normal;
 }
 
+input {
+  font-family: inherit;
+}
+
 button {
   padding: 0;
   margin: 0;
@@ -132,6 +136,25 @@ footer {
   line-height: 1.5;
   font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+/* BRAND BUTTON */
+.brand-button {
+  display: block;
+  margin: 0 auto;
+  padding: 16px 32px;
+  min-width: 169px;
+
+
+  color: var(--white-background-color);
+  background-color: var(--primary-brand-color);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+  transition: background-color 250ms var(--timing-function);
+}
+
+.brand-button:hover,
+.brand-button:focus {
+  background-color: var(--pressed-state-color);
 }
 
 /* PRIMARY LOGO */
@@ -273,23 +296,6 @@ footer {
   text-align: center;
 
   color: var(--white-background-color);
-}
-
-.hero-button {
-  display: block;
-  margin: 0 auto;
-  padding: 16px 32px;
-  min-width: 169px;
- 
-
-  color: var(--white-background-color);
-  background-color: var(--primary-brand-color);
-  transition: background-color 250ms var(--timing-function);
-}
-
-.hero-button:hover,
-.hero-button:focus {
-  background-color: var(--pressed-state-color);
 }
 
 /* ==========================================
@@ -526,7 +532,7 @@ footer {
 
 .footer-brand {
   display: flex;
-  gap: 120px;
+  justify-content: space-between;
 }
 
 .footer-info {
@@ -552,6 +558,49 @@ footer {
   background-color: var(--success-color);
 }
 
+/* FOOTER SUBSCRIBE SECTION */
+
+.footer-button {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+
+  color: var(--white-background-color);
+  background-color: var(--primary-brand-color);
+  transition: background-color 250ms var(--timing-function);
+}
+
+.footer-button:hover, .footer-button:focus {
+  background-color: var(--pressed-state-color);
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 24px;
+}
+
+.subscribe-input {
+  width: 264px;
+  height: 40px;
+  padding: 8px 16px;
+
+  border: 1px solid var(--white-background-color);
+  background-color: var(--dark-color);
+  border-radius: 4px;
+  color: var(--white-background-color);
+  font-size: 12px;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+}
+
+.subscribe-input::placeholder {
+  color: var(--white-background-color);
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+}
+
 /* MODAL WINDOW */
 
 .is-hidden {
@@ -574,7 +623,7 @@ footer {
       visibility 250ms var(--timing-function);
 }
 
-/* MODAL WINDOW */
+/* MODAL */
 .modal-window {
   position: absolute;
   left: 50%;
@@ -590,11 +639,122 @@ footer {
   transition: transform 250ms var(--timing-function);
 }
 
+/* HIDDEN STYLE */
 .is-hidden .modal-window {
   transform: translate(-50%, -50%) scale(0.9);
   opacity: 0;
 }
 
+/* MODAL TITLE */
+.modal-title {
+  color: var(--dark-color);
+  margin: 48px 0 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* LABEL */
+.modal-label {
+  margin-bottom: 4px;
+}
+
+/* PRIMARY INPUT */
+.primary-input {
+  width: 100%;
+  border: 1px solid rgba(46, 47, 66, 0.4);
+  border-radius: 4px;
+  outline: none;
+
+  transition: 
+      color 250ms var(--timing-function),
+      border-color 250ms var(--timing-function);
+}
+
+/* MODAL TEXT */
+
+.modal-text {
+  font-size: 12px;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+  color: var(--subtle-text);
+}
+
+/* MODAL INPUT */
+.modal-input {
+  height: 40px;
+  padding-left: 38px;
+}
+
+/* INPUT CONTAINER */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 8px;
+
+  color: var(--dark-color);
+}
+
+/* CHECKBOX CONTAINER */
+.checkbox-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* CHECKBOX */
+.modal-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(46, 47, 66, 0.4);
+  border-radius: 2px;
+}
+
+.modal-checkbox:checked {
+  accent-color: var(--pressed-state-color);
+}
+
+.modal-link {
+  color: var(--primary-brand-color);
+  text-decoration: underline;
+}
+
+/* INPUT ICON */
+.form-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+
+  transform: translateY(-50%);
+  fill: currentColor;
+}
+
+/* TEXTAREA */
+.modal-textarea {
+  height: 120px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  resize: none;
+}
+
+/* TEXTAREA PLACEHOLDER */
+.modal-textarea::placeholder {
+  color: rgba(117, 117, 117, 0.5);
+  font-size: 12px;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+}
+
+/* FOCUS EFECTS */
+.input-wrapper:focus-within {
+  color: var(--primary-brand-color);
+}
+
+.input-wrapper:focus-within .modal-input, 
+.modal-textarea:focus {
+  border-color: var(--primary-brand-color);
+}
+
+/* CLOSE BUTTON */
 .modal-close-button {
   position: absolute;
   top: 24px;
@@ -610,86 +770,13 @@ footer {
   width: 24px;
   height: 24px;
 
-  transition: 
-      color 250ms var(--timing-function), 
-      background-color 250ms var(--timing-function);
-}
-
-.modal-title {
-  color: var(--dark-color);
-  margin: 48px 0 16px;
-  text-align: center;
-  font-weight: 500;
-}
-
-.modal-label {
-  margin-bottom: 4px;
-
-  font-size: 12px;
-  line-height: 1.16;
-  font-weight: 400;
-  color: var(--subtle-text);
-}
-
-.primary-input {
-  width: 100%;
-  height: 40px;
-  border: 1px solid rgba(46, 47, 66, 0.4);
-  border-radius: 4px;
-  outline: none;
-
-  transition: 
-      color 250ms var(--timing-function),
-      border-color 250ms var(--timing-function);
-}
-
-.modal-input {
-  padding-left: 38px;
-}
-
-.modal-textarea {
-  width: 100%;
-  height: 120px;
-  padding: 8px 16px;
-  resize: none;
-
-}
-
-/* TEXTAREA */
-.modal-textarea::placeholder {
-  color: rgba(117, 117, 117, 0.5);
-  font-size: 12px;
-  line-height: 1.16;
-}
-
-
-.input-wrapper {
-  position: relative;
-  margin-bottom: 8px;
-
-  color: var(--dark-color);
-}
-
-.form-icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-
-  transform: translateY(-50%);
-  fill: currentColor;
-}
-
-.input-wrapper:focus-within {
-  color: var(--primary-brand-color);
-}
-
-.input-wrapper:focus-within .modal-input, 
-.modal-textarea:focus {
-  border-color: var(--primary-brand-color);
+  transition:
+    color 250ms var(--timing-function),
+    background-color 250ms var(--timing-function);
 }
 
 /* MODAL ICON */
-.modal-icon {
+.close-button-icon {
   fill: currentColor;
 }
 
